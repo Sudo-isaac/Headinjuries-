@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When In Doubt, Sit Them Out — Head Injury Guide for Combat & Contact Sport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1310;
+    --surface:#171C17;
+    --surface-2:#1E241E;
+    --hairline:#2E362D;
+    --paper:#EDEAE1;
+    --muted:#9CA79A;
+    --amber:#E8A33D;
+    --amber-dim:#8a6529;
+    --red:#C1442E;
+    --red-dim:#5c2019;
+    --teal:#4F8A93;
+    --turf:#7A9A45;
+    --display:'Bebas Neue', sans-serif;
+    --head:'Oswald', sans-serif;
+    --body:'Source Sans 3', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--head); margin:0; text-transform:uppercase; letter-spacing:0.01em;}
+  .eyebrow{
+    font-family:var(--mono); text-transform:uppercase; letter-spacing:0.16em;
+    font-size:0.72rem; color:var(--amber); display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  section{padding:96px 0;}
+  img,svg{display:block; max-width:100%;}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,19,16,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .navbar{
+    max-width:1120px; margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brandmark{display:flex; align-items:center; gap:12px; text-decoration:none;}
+  .brandmark .card{
+    width:30px; height:38px; border:2px solid var(--red); border-radius:3px;
+    background:var(--red); transform:rotate(-6deg);
+    box-shadow:0 0 0 2px var(--ink);
+  }
+  .brandmark span{
+    font-family:var(--head); font-weight:700; text-transform:uppercase; letter-spacing:0.03em;
+    font-size:0.98rem; color:var(--paper);
+  }
+  nav.links{display:flex; gap:26px; font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em;}
+  nav.links a{text-decoration:none; color:var(--muted); border-bottom:1px solid transparent; padding-bottom:3px; transition:color .15s, border-color .15s;}
+  nav.links a:hover{color:var(--amber); border-color:var(--amber);}
+  @media (max-width:760px){ nav.links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden; padding:88px 0 70px;
+    border-bottom:1px solid var(--hairline);
+    background:
+      radial-gradient(circle at 82% 18%, rgba(232,163,61,0.10), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(79,138,147,0.10), transparent 40%);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.3fr 0.9fr; gap:48px; align-items:center;}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.4rem); line-height:0.98; color:var(--paper);
+  }
+  .hero h1 em{font-style:normal; color:var(--amber);}
+  .hero p.lede{
+    font-family:var(--body); font-size:1.08rem; color:var(--muted); max-width:46ch; margin-top:20px;
+  }
+  .stamp{
+    display:inline-flex; align-items:center; gap:12px;
+    border:3px solid var(--red); color:var(--red); background:rgba(193,68,46,0.06);
+    padding:12px 20px; transform:rotate(-3deg); border-radius:4px;
+    font-family:var(--display); font-size:1.5rem; letter-spacing:0.04em;
+    margin-top:30px;
+  }
+  .stamp .dot{width:9px; height:9px; border-radius:50%; background:var(--red); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.25;}}
+  .hero-visual{position:relative; display:flex; align-items:center; justify-content:center;}
+  .hero-visual svg{width:100%; height:auto; max-width:360px;}
+  .impact-ring{stroke:var(--amber); fill:none; stroke-width:1.4; opacity:0.55;}
+
+  .quickfacts{display:flex; gap:0; border-top:1px solid var(--hairline); margin-top:64px; flex-wrap:wrap;}
+  .quickfacts div{flex:1; min-width:150px; padding:22px 22px 0; border-right:1px solid var(--hairline);}
+  .quickfacts div:last-child{border-right:none;}
+  .quickfacts .num{font-family:var(--display); font-size:2rem; color:var(--amber); letter-spacing:0.02em;}
+  .quickfacts .lbl{font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-top:4px;}
+
+  /* ---------- SECTION HEADS ---------- */
+  .sec-head{max-width:640px; margin-bottom:44px;}
+  .sec-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem); margin-top:10px; color:var(--paper);}
+  .sec-head p{color:var(--muted); margin-top:14px; font-size:1rem;}
+
+  /* ---------- BASICS ---------- */
+  .basics-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:760px){ .basics-grid{grid-template-columns:1fr;} }
+  .basics-grid p{color:var(--paper); opacity:0.9;}
+  .basics-grid p + p{margin-top:14px;}
+  .note-box{
+    border-left:3px solid var(--teal); background:var(--surface); padding:18px 22px;
+    font-size:0.92rem; color:var(--muted); border-radius:0 6px 6px 0; margin-top:20px;
+  }
+  .note-box b{color:var(--teal); font-family:var(--head); font-weight:500; letter-spacing:0.02em;}
+
+  /* ---------- SIGNS ---------- */
+  .signs-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--hairline); border:1px solid var(--hairline); border-radius:8px; overflow:hidden;}
+  @media (max-width:900px){ .signs-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .signs-grid{grid-template-columns:1fr;} }
+  .signs-cat{background:var(--surface); padding:26px 22px;}
+  .signs-cat h3{font-size:1.05rem; color:var(--amber); font-weight:500; margin-bottom:14px;}
+  .signs-cat ul{margin:0; padding:0; list-style:none;}
+  .signs-cat li{
+    font-size:0.9rem; color:var(--paper); opacity:0.88; padding:7px 0; border-top:1px solid var(--hairline);
+  }
+  .signs-cat li:first-child{border-top:none;}
+
+  .redflag-banner{
+    margin-top:40px; border:1.5px solid var(--red); border-radius:8px; padding:28px 30px;
+    background:linear-gradient(180deg, rgba(193,68,46,0.10), rgba(193,68,46,0.02));
+  }
+  .redflag-banner .eyebrow{color:var(--red);}
+  .redflag-banner .eyebrow::before{background:var(--red);}
+  .redflag-banner h3{color:var(--red); font-size:1.3rem; margin:10px 0 16px;}
+  .rf-list{display:grid; grid-template-columns:repeat(3,1fr); gap:10px 26px; list-style:none; margin:0; padding:0;}
+  @media (max-width:700px){ .rf-list{grid-template-columns:1fr;} }
+  .rf-list li{font-size:0.92rem; padding-left:18px; position:relative;}
+  .rf-list li::before{content:"—"; position:absolute; left:0; color:var(--red);}
+  .redflag-banner .cta{
+    margin-top:20px; font-family:var(--mono); font-size:0.8rem; letter-spacing:0.05em; color:var(--paper);
+    background:var(--red); display:inline-block; padding:10px 16px; border-radius:4px; text-transform:uppercase;
+  }
+
+  /* ---------- SIDELINE CHECK (interactive) ---------- */
+  .checker{
+    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:36px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px;
+  }
+  @media (max-width:820px){ .checker{grid-template-columns:1fr;} }
+  .checker h3{font-size:1.3rem; color:var(--paper); margin-bottom:6px;}
+  .checker p.hint{color:var(--muted); font-size:0.9rem; margin-bottom:18px;}
+  .check-item{
+    display:flex; align-items:flex-start; gap:12px; padding:11px 0; border-top:1px solid var(--hairline); cursor:pointer;
+  }
+  .check-item:first-of-type{border-top:none;}
+  .check-item input{
+    appearance:none; width:19px; height:19px; min-width:19px; margin-top:2px; border:1.5px solid var(--muted); border-radius:4px;
+    display:grid; place-content:center; cursor:pointer;
+  }
+  .check-item input.flag{border-color:var(--red);}
+  .check-item input::after{content:""; width:10px; height:10px; border-radius:2px; background:var(--amber); transform:scale(0); transition:transform .12s;}
+  .check-item input.flag::after{background:var(--red);}
+  .check-item input:checked::after{transform:scale(1);}
+  .check-item label{font-size:0.94rem; color:var(--paper); opacity:0.92; cursor:pointer;}
+  .check-item .tag{font-family:var(--mono); font-size:0.62rem; color:var(--red); text-transform:uppercase; letter-spacing:0.06em; margin-left:8px;}
+
+  .verdict{
+    border:1px dashed var(--hairline); border-radius:8px; padding:26px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; min-height:260px; transition:border-color .2s, background .2s;
+  }
+  .verdict .badge{
+    font-family:var(--display); font-size:2.4rem; letter-spacing:0.03em; padding:14px 22px; border-radius:6px;
+    border:3px solid var(--muted); color:var(--muted); transform:rotate(-3deg); transition:all .2s;
+  }
+  .verdict p{margin-top:18px; font-size:0.9rem; color:var(--muted); max-width:32ch;}
+  .verdict.watch .badge{border-color:var(--amber); color:var(--amber);}
+  .verdict.stop{border-color:var(--red); background:rgba(193,68,46,0.08);}
+  .verdict.stop .badge{border-color:var(--red); color:var(--red); background:rgba(193,68,46,0.12); animation:shake 0.4s;}
+  .verdict.stop p{color:var(--paper);}
+  @keyframes shake{0%,100%{transform:rotate(-3deg);} 25%{transform:rotate(2deg);} 75%{transform:rotate(-6deg);}}
+  .verdict .reset{
+    margin-top:16px; font-family:var(--mono); font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--muted); background:none; border:1px solid var(--hairline); border-radius:4px; padding:7px 12px; cursor:pointer;
+  }
+  .verdict .reset:hover{color:var(--paper); border-color:var(--muted);}
+
+  /* ---------- SPORTS ---------- */
+  .sport-tabs{display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap;}
+  .sport-tab{
+    font-family:var(--head); font-size:0.85rem; letter-spacing:0.03em; text-transform:uppercase;
+    background:var(--surface); border:1px solid var(--hairline); color:var(--muted);
+    padding:10px 18px; border-radius:5px; cursor:pointer; transition:all .15s;
+  }
+  .sport-tab.active{color:var(--ink); background:var(--accent, var(--amber)); border-color:var(--accent, var(--amber));}
+  .sport-panel{display:none; border:1px solid var(--hairline); border-radius:10px; overflow:hidden;}
+  .sport-panel.active{display:grid; grid-template-columns:0.85fr 1.15fr;}
+  @media (max-width:800px){ .sport-panel.active{grid-template-columns:1fr;} }
+  .sport-side{background:var(--surface-2); padding:32px; border-right:1px solid var(--hairline); position:relative;}
+  @media (max-width:800px){ .sport-side{border-right:none; border-bottom:1px solid var(--hairline);} }
+  .sport-side::before{content:""; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--accent);}
+  .sport-side h4{font-family:var(--display); font-size:2.1rem; color:var(--accent); letter-spacing:0.02em;}
+  .sport-side p{color:var(--muted); font-size:0.9rem; margin-top:10px;}
+  .sport-body{background:var(--surface); padding:32px;}
+  .sport-body h5{font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:10px;}
+  .sport-body ul{margin:0 0 22px; padding-left:18px;}
+  .sport-body li{font-size:0.92rem; color:var(--paper); opacity:0.9; margin-bottom:6px;}
+  .sport-body .protocol{background:var(--surface-2); border-radius:6px; padding:16px 18px; font-size:0.88rem; color:var(--paper); opacity:0.92;}
+
+  /* ---------- PROTOCOL ROUNDS ---------- */
+  .rounds{display:flex; flex-direction:column; gap:0; border:1px solid var(--hairline); border-radius:10px; overflow:hidden;}
+  .round{display:grid; grid-template-columns:120px 1fr; border-top:1px solid var(--hairline);}
+  .round:first-child{border-top:none;}
+  @media (max-width:640px){ .round{grid-template-columns:70px 1fr;} }
+  .round-num{
+    background:var(--surface-2); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:var(--display); font-size:2.6rem; color:var(--amber); padding:18px 0;
+  }
+  .round-num span{font-family:var(--mono); font-size:0.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:2px;}
+  .round-body{background:var(--surface); padding:24px 28px;}
+  .round-body h4{font-family:var(--head); font-size:1.15rem; color:var(--paper); text-transform:uppercase;}
+  .round-body p{color:var(--muted); font-size:0.92rem; margin-top:8px; max-width:62ch;}
+
+  /* ---------- RETURN TO PLAY ---------- */
+  .rtp-track{position:relative; padding-top:10px;}
+  .rtp-line{position:absolute; top:29px; left:0; right:0; height:2px; background:var(--hairline);}
+  .rtp-steps{display:grid; grid-template-columns:repeat(6,1fr); gap:14px; position:relative;}
+  @media (max-width:900px){ .rtp-steps{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:560px){ .rtp-steps{grid-template-columns:1fr 1fr;} }
+  .rtp-step{display:flex; flex-direction:column; align-items:flex-start;}
+  .rtp-dot{width:16px; height:16px; border-radius:50%; background:var(--ink); border:2px solid var(--teal); margin-bottom:14px;}
+  .rtp-step h5{font-family:var(--head); font-size:0.88rem; text-transform:uppercase; color:var(--paper); letter-spacing:0.02em;}
+  .rtp-step p{font-size:0.8rem; color:var(--muted); margin-top:6px;}
+  .rtp-rule{
+    margin-top:24px; font-family:var(--mono); font-size:0.82rem; color:var(--teal); background:var(--surface);
+    border:1px solid var(--hairline); border-radius:6px; padding:14px 18px; display:inline-block;
+  }
+
+  /* ---------- CTE ---------- */
+  .cte-wrap{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media (max-width:820px){ .cte-wrap{grid-template-columns:1fr;} }
+  .cte-wrap p{color:var(--paper); opacity:0.9; margin-bottom:14px;}
+  .cte-symptoms{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .pill{
+    font-family:var(--mono); font-size:0.75rem; border:1px solid var(--hairline); color:var(--muted);
+    padding:6px 12px; border-radius:20px;
+  }
+  .known-unknown{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--hairline); border:1px solid var(--hairline); border-radius:8px; overflow:hidden; margin-top:28px;}
+  @media (max-width:640px){ .known-unknown{grid-template-columns:1fr;} }
+  .ku-col{background:var(--surface); padding:22px 24px;}
+  .ku-col h5{font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px;}
+  .ku-col.known h5{color:var(--teal);}
+  .ku-col.unknown h5{color:var(--amber);}
+  .ku-col ul{margin:0; padding-left:16px;}
+  .ku-col li{font-size:0.88rem; color:var(--paper); opacity:0.9; margin-bottom:8px;}
+
+  /* ---------- PREVENTION ---------- */
+  .prevent-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:800px){ .prevent-grid{grid-template-columns:1fr;} }
+  .prevent-card{background:var(--surface); border:1px solid var(--hairline); border-radius:8px; padding:26px;}
+  .prevent-card .idx{font-family:var(--display); font-size:1.6rem; color:var(--amber);}
+  .prevent-card h4{font-size:1.05rem; margin:10px 0 8px; color:var(--paper); text-transform:none; font-family:var(--head); font-weight:500;}
+  .prevent-card p{font-size:0.88rem; color:var(--muted);}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--hairline); padding:70px 0 40px; text-align:center; background:var(--surface);}
+  footer .big-slogan{font-family:var(--display); font-size:clamp(2.2rem,7vw,4.2rem); color:var(--paper); letter-spacing:0.02em;}
+  footer .big-slogan em{font-style:normal; color:var(--red);}
+  footer .emergency{
+    margin:26px auto 34px; max-width:520px; font-size:0.92rem; color:var(--muted);
+  }
+  footer .emergency b{color:var(--red);}
+  footer .disclaimer{
+    max-width:640px; margin:0 auto; font-size:0.78rem; color:var(--muted); opacity:0.75; line-height:1.6;
+    border-top:1px solid var(--hairline); padding-top:24px; margin-top:34px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <a class="brandmark" href="#top">
+      <span class="card"></span>
+      <span>Sit Them Out</span>
+    </a>
+    <nav class="links">
+      <a href="#signs">Signs</a>
+      <a href="#check">Sideline Check</a>
+      <a href="#sports">By Sport</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#return">Return to Play</a>
+      <a href="#cte">CTE</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Head Injury &amp; Concussion Guide — MMA · Boxing · Rugby · Footy</div>
+        <h1>Protect the brain.<br>Then worry about<br>the <em>result</em>.</h1>
+        <p class="lede">Every code that rewards contact — the cage, the ring, the tackle — carries the same risk sitting underneath the highlight reel: the brain doesn't get a rematch. This guide covers how to recognise a head injury, what to do in the moment, and what repeated trauma can mean over a career.</p>
+        <div class="stamp"><span class="dot"></span>When in doubt, sit them out</div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <circle class="impact-ring" cx="150" cy="150" r="40"/>
+          <circle class="impact-ring" cx="150" cy="150" r="72"/>
+          <circle class="impact-ring" cx="150" cy="150" r="104"/>
+          <circle class="impact-ring" cx="150" cy="150" r="136" opacity="0.3"/>
+          <path d="M150 150 L150 40" stroke="#C1442E" stroke-width="2"/>
+          <path d="M150 150 L235 100" stroke="#E8A33D" stroke-width="2"/>
+          <path d="M150 150 L235 205" stroke="#E8A33D" stroke-width="1.4" opacity="0.6"/>
+          <path d="M150 150 L65 205" stroke="#4F8A93" stroke-width="1.4" opacity="0.6"/>
+          <circle cx="150" cy="150" r="6" fill="#EDEAE1"/>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="quickfacts">
+        <div><div class="num">No LOC needed</div><div class="lbl">Most concussions happen without loss of consciousness</div></div>
+        <div><div class="num">Minutes matter</div><div class="lbl">Symptoms can build in the minutes after impact</div></div>
+        <div><div class="num">4–6×</div><div class="lbl">Higher repeat-concussion risk after a first one</div></div>
+        <div><div class="num">Post-mortem only</div><div class="lbl">CTE currently can't be diagnosed in a living athlete</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BASICS -->
+  <section id="basics">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The Basics</div>
+        <h2>What actually happens on impact</h2>
+      </div>
+      <div class="basics-grid">
+        <div>
+          <p>A concussion is a mild traumatic brain injury caused by a blow to the head, or a hit to the body that jolts the head hard enough to shake the brain inside the skull. That sudden movement can stretch and bruise nerve fibres and briefly disrupt how brain cells communicate.</p>
+          <p>It doesn't take a knockout. A shuddering tackle, a clash of heads under the high ball, a jab that snaps the neck back, or a takedown that drives a skull into the mat can all do it — and most concussions happen with the athlete wide awake the whole time.</p>
+        </div>
+        <div>
+          <p>Symptoms can show up immediately or build over the following hours, sometimes days. That delay is exactly why "he seemed fine after the game" is not the same as "he wasn't concussed." It's also why every code now separates the person assessing a head knock from the person who wants the athlete back on the field.</p>
+          <div class="note-box"><b>Second impact risk —</b> taking another blow before the brain has recovered from the first is far more dangerous than the original injury, and is the core reason for removing an athlete immediately rather than waiting to see how they look.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNS -->
+  <section id="signs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Recognise It</div>
+        <h2>Signs and symptoms to watch for</h2>
+        <p>Signs are what you can see; symptoms are what the athlete feels. You need both eyes and ears — plenty of athletes will say they're "good" while showing every sign of the opposite.</p>
+      </div>
+      <div class="signs-grid">
+        <div class="signs-cat">
+          <h3>Physical</h3>
+          <ul>
+            <li>Headache or pressure in the head</li>
+            <li>Dizziness, unsteady on feet</li>
+            <li>Nausea or vomiting</li>
+            <li>Blurred or double vision</li>
+            <li>Sensitivity to light or noise</li>
+            <li>Balance problems</li>
+          </ul>
+        </div>
+        <div class="signs-cat">
+          <h3>Cognitive</h3>
+          <ul>
+            <li>Looks dazed or "not there"</li>
+            <li>Confused about plays or instructions</li>
+            <li>Slow to answer simple questions</li>
+            <li>Repeats the same question</li>
+            <li>Can't recall events before/after the hit</li>
+            <li>Slowed reaction time</li>
+          </ul>
+        </div>
+        <div class="signs-cat">
+          <h3>Emotional</h3>
+          <ul>
+            <li>Irritable or unusually short-tempered</li>
+            <li>More emotional than normal</li>
+            <li>Sudden sadness or flatness</li>
+            <li>Nervous or on-edge for no clear reason</li>
+          </ul>
+        </div>
+        <div class="signs-cat">
+          <h3>Sleep &amp; Energy</h3>
+          <ul>
+            <li>Drowsy, hard to keep eyes open</li>
+            <li>Fatigue that seems out of proportion</li>
+            <li>Trouble falling asleep that night</li>
+            <li>Sleeping far more or less than usual</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="redflag-banner">
+        <div class="eyebrow">Danger Signs</div>
+        <h3>Call an ambulance — don't wait, don't drive them yourself</h3>
+        <ul class="rf-list">
+          <li>Loss of consciousness, even briefly</li>
+          <li>A seizure or convulsion</li>
+          <li>Repeated vomiting</li>
+          <li>Worsening or severe headache</li>
+          <li>Weakness, numbness or tingling in a limb</li>
+          <li>Slurred speech or trouble speaking</li>
+          <li>Unequal or dilated pupils</li>
+          <li>Neck pain or tenderness</li>
+          <li>Increasing confusion, agitation or drowsiness</li>
+        </ul>
+        <span class="cta">Any one of these → emergency care, immediately</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDELINE CHECK -->
+  <section id="check">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Interactive</div>
+        <h2>Run the sideline check</h2>
+        <p>Tick anything you're seeing right now. This is a quick prompt for a coach, corner or parent — it doesn't replace a proper medical assessment.</p>
+      </div>
+      <div class="checker">
+        <div>
+          <h3>What are you seeing?</h3>
+          <p class="hint">Select every sign that applies.</p>
+          <div id="check-list">
+            <div class="check-item"><input type="checkbox" id="c1"><label for="c1">Dazed, blank or "not quite right"</label></div>
+            <div class="check-item"><input type="checkbox" id="c2"><label for="c2">Unsteady on their feet, poor balance</label></div>
+            <div class="check-item"><input type="checkbox" id="c3"><label for="c3">Slow or confused answers</label></div>
+            <div class="check-item"><input type="checkbox" id="c4"><label for="c4">Headache, nausea or sensitivity to light</label></div>
+            <div class="check-item"><input type="checkbox" id="c5"><label for="c5">Says something feels "off," even if unsure why</label></div>
+            <div class="check-item"><input type="checkbox" id="c6" class="flag"><label for="c6">Lost consciousness, even briefly<span class="tag">Emergency</span></label></div>
+            <div class="check-item"><input type="checkbox" id="c7" class="flag"><label for="c7">Seizure or convulsion<span class="tag">Emergency</span></label></div>
+            <div class="check-item"><input type="checkbox" id="c8" class="flag"><label for="c8">Repeated vomiting or worsening headache<span class="tag">Emergency</span></label></div>
+            <div class="check-item"><input type="checkbox" id="c9" class="flag"><label for="c9">Weakness, numbness or slurred speech<span class="tag">Emergency</span></label></div>
+          </div>
+        </div>
+        <div class="verdict" id="verdict">
+          <div class="badge" id="verdict-badge">STAND BY</div>
+          <p id="verdict-text">Tick a box to run the check.</p>
+          <button class="reset" id="reset-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPORTS -->
+  <section id="sports">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">By Sport</div>
+        <h2>Where the risk comes from in each code</h2>
+        <p>The mechanism of injury differs by sport, and so does who has the power to stop it.</p>
+      </div>
+
+      <div class="sport-tabs">
+        <button class="sport-tab active" data-target="mma" style="--accent:#C1442E">MMA</button>
+        <button class="sport-tab" data-target="boxing" style="--accent:#E8A33D">Boxing</button>
+        <button class="sport-tab" data-target="rugby" style="--accent:#4F8A93">Rugby</button>
+        <button class="sport-tab" data-target="footy" style="--accent:#7A9A45">Footy (AFL/NRL)</button>
+      </div>
+
+      <div class="sport-panel active" id="mma-panel" style="--accent:#C1442E">
+        <div class="sport-side">
+          <h4>MMA</h4>
+          <p>Strikes, ground-and-pound, clinch knees and chokes create head trauma from multiple directions in a single bout.</p>
+        </div>
+        <div class="sport-body">
+          <h5>Where it comes from</h5>
+          <ul>
+            <li>Standing strikes to the head — punches, kicks, elbows</li>
+            <li>Ground-and-pound once an opponent is grounded</li>
+            <li>The head hitting the mat or cage on a takedown</li>
+            <li>Chokes and blood chokes causing brief loss of consciousness</li>
+          </ul>
+          <h5>Who can stop it</h5>
+          <div class="protocol">A referee can stop a bout at any point for a fighter unable to intelligently defend themselves; a ringside/cageside physician can call a halt on medical grounds between rounds or after a knockdown, independent of the corner's wishes.</div>
+        </div>
+      </div>
+
+      <div class="sport-panel" id="boxing-panel" style="--accent:#E8A33D">
+        <div class="sport-side">
+          <h4>Boxing</h4>
+          <p>The head is a legitimate scoring target for the entire bout — repeated, accumulating trauma is built into the sport's structure.</p>
+        </div>
+        <div class="sport-body">
+          <h5>Where it comes from</h5>
+          <ul>
+            <li>Direct punches to the head across every round</li>
+            <li>Rotational hits to the jaw that snap the head sideways</li>
+            <li>Repeated sub-concussive blows that accumulate over a bout and a career</li>
+            <li>Knockdowns and standing eight-counts</li>
+          </ul>
+          <h5>Who can stop it</h5>
+          <div class="protocol">The referee, ringside doctor, or a boxer's own corner can stop the contest at any time; a fighter who can't answer a standing count, or who a doctor judges unfit to continue, is pulled regardless of the scorecards.</div>
+        </div>
+      </div>
+
+      <div class="sport-panel" id="rugby-panel" style="--accent:#4F8A93">
+        <div class="sport-side">
+          <h4>Rugby (Union &amp; League)</h4>
+          <p>High-speed tackling, rucks and aerial contests mean head contact — with the ground and with other players — is constant.</p>
+        </div>
+        <div class="sport-body">
+          <h5>Where it comes from</h5>
+          <ul>
+            <li>Front-on and high tackles</li>
+            <li>Head clashes at the ruck or breakdown</li>
+            <li>Falling awkwardly from a lineout or aerial contest</li>
+            <li>Accidental knee or hip contact while tackling low</li>
+          </ul>
+          <h5>Who can stop it</h5>
+          <div class="protocol">Elite rugby uses a formal Head Injury Assessment: any player with a suspected concussion is removed for an off-field screening by medical staff, with a strict "recognise and remove" rule — no send-back if there's any doubt.</div>
+        </div>
+      </div>
+
+      <div class="sport-panel" id="footy-panel" style="--accent:#7A9A45">
+        <div class="sport-side">
+          <h4>Footy (AFL / NRL)</h4>
+          <p>Marking contests, tackles and collisions at speed across a big field create a high volume of head-knock incidents per match.</p>
+        </div>
+        <div class="sport-body">
+          <h5>Where it comes from</h5>
+          <ul>
+            <li>Head-high or high-speed tackles</li>
+            <li>Collisions contesting the ball in the air</li>
+            <li>Bumps and shepherds that connect with the head</li>
+            <li>Ground contact after being taken off balance</li>
+          </ul>
+          <h5>Who can stop it</h5>
+          <div class="protocol">Club medical staff can substitute a player off immediately for an assessment, and independent match-day doctors can overrule a club and mandate removal — the athlete does not get a vote.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOCOL -->
+  <section id="protocol">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">In The Moment</div>
+        <h2>The four-step response, in order</h2>
+        <p>This sequence only works if the steps happen in this order — skipping ahead to "recover" without properly removing and referring is how a manageable knock turns into a serious one.</p>
+      </div>
+      <div class="rounds">
+        <div class="round">
+          <div class="round-num">1<span>Recognise</span></div>
+          <div class="round-body">
+            <h4>Spot it</h4>
+            <p>Any visible sign or reported symptom after a knock to the head or a whiplash hit to the body counts. You don't need certainty — suspicion is enough to act on.</p>
+          </div>
+        </div>
+        <div class="round">
+          <div class="round-num">2<span>Remove</span></div>
+          <div class="round-body">
+            <h4>Get them off, immediately</h4>
+            <p>No finishing the round, the set, or the last few minutes. The athlete comes off and does not return that day, regardless of how the game or bout is placed.</p>
+          </div>
+        </div>
+        <div class="round">
+          <div class="round-num">3<span>Refer</span></div>
+          <div class="round-body">
+            <h4>Hand it to a professional</h4>
+            <p>A doctor or qualified medical assessor checks for red flags and confirms a concussion. If any danger sign appears, this step becomes a trip to emergency care.</p>
+          </div>
+        </div>
+        <div class="round">
+          <div class="round-num">4<span>Recover</span></div>
+          <div class="round-body">
+            <h4>Rest, then step back in gradually</h4>
+            <p>A short period of relative rest, followed by a graduated, symptom-guided return — not a fixed number of days that ignores how the athlete actually feels.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETURN TO PLAY -->
+  <section id="return">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Coming Back</div>
+        <h2>Graduated return to sport</h2>
+        <p>Each stage should be at least 24 hours, and symptom-free, before moving to the next. Symptoms return? Drop back to the last stage that felt fine.</p>
+      </div>
+      <div class="rtp-track">
+        <div class="rtp-line"></div>
+        <div class="rtp-steps">
+          <div class="rtp-step"><div class="rtp-dot"></div><h5>Rest</h5><p>Relative physical &amp; cognitive rest, short screen breaks</p></div>
+          <div class="rtp-step"><div class="rtp-dot"></div><h5>Light aerobic</h5><p>Walking or stationary bike, no resistance work</p></div>
+          <div class="rtp-step"><div class="rtp-dot"></div><h5>Sport-specific</h5><p>Running or skill drills, no head contact</p></div>
+          <div class="rtp-step"><div class="rtp-dot"></div><h5>Non-contact training</h5><p>Harder drills, add resistance training</p></div>
+          <div class="rtp-step"><div class="rtp-dot"></div><h5>Full-contact practice</h5><p>Medical clearance required before this stage</p></div>
+          <div class="rtp-step"><div class="rtp-dot"></div><h5>Return to play</h5><p>Normal training cleared, back to competition</p></div>
+        </div>
+      </div>
+      <div class="rtp-rule">Rule of thumb: 24hrs symptom-free per stage · any symptom return = back one stage · medical sign-off before full contact</div>
+    </div>
+  </section>
+
+  <!-- CTE -->
+  <section id="cte">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The Long Game</div>
+        <h2>Chronic Traumatic Encephalopathy</h2>
+      </div>
+      <div class="cte-wrap">
+        <div>
+          <p>CTE is a degenerative brain condition linked to repeated head trauma over years — the kind of accumulated, sub-concussive contact common in careers spent in the cage, the ring, or the collision zones of rugby and footy, not just the concussions that get diagnosed at the time.</p>
+          <p>It has been identified in the brains of former athletes across combat and contact sport, but the science of exactly who develops it, why, and at what threshold of exposure, is still being actively researched. Not everyone with a heavy contact history develops it, and it can't yet be predicted in an individual athlete.</p>
+          <div class="cte-symptoms">
+            <span class="pill">Memory loss</span>
+            <span class="pill">Mood &amp; behaviour changes</span>
+            <span class="pill">Impulse control</span>
+            <span class="pill">Difficulty concentrating</span>
+            <span class="pill">Depression</span>
+            <span class="pill">Progressive confusion</span>
+          </div>
+        </div>
+        <div>
+          <div class="known-unknown">
+            <div class="ku-col known">
+              <h5>Reasonably well established</h5>
+              <ul>
+                <li>Linked to repetitive head impacts, not just diagnosed concussions</li>
+                <li>Currently confirmed only by examining brain tissue after death</li>
+                <li>Symptoms typically emerge years after exposure, not immediately</li>
+              </ul>
+            </div>
+            <div class="ku-col unknown">
+              <h5>Still genuinely uncertain</h5>
+              <ul>
+                <li>No validated way to diagnose it in a living person yet</li>
+                <li>Exact dose–response relationship (how much contact, over how long) is unresolved</li>
+                <li>Why some heavily-exposed athletes develop it and others don't</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVENTION -->
+  <section id="prevention">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Reducing the Risk</div>
+        <h2>What actually moves the needle</h2>
+      </div>
+      <div class="prevent-grid">
+        <div class="prevent-card">
+          <div class="idx">01</div>
+          <h4>Know the limits of gear</h4>
+          <p>Mouthguards protect teeth and jaws; headgear reduces cuts and abrasions. Neither has been shown to reliably prevent concussion — don't let equipment create false confidence.</p>
+        </div>
+        <div class="prevent-card">
+          <div class="idx">02</div>
+          <h4>Coach the technique, not just the toughness</h4>
+          <p>Tackle technique, striking defence and fall/landing training reduce the frequency and force of head contact far more than any product does.</p>
+        </div>
+        <div class="prevent-card">
+          <div class="idx">03</div>
+          <h4>Change the culture around "playing through it"</h4>
+          <p>The biggest single risk factor is an athlete, coach or parent deciding a head knock isn't a big deal. Rewarding disclosure — not toughness — is what actually protects players.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big-slogan">When in doubt, <em>sit them out.</em></div>
+    <p class="emergency">If you see any danger sign — loss of consciousness, a seizure, repeated vomiting, worsening headache, weakness, slurred speech or increasing confusion — <b>call your local emergency number immediately.</b></p>
+    <p class="disclaimer">This page is general education, not medical advice, and isn't a substitute for assessment by a qualified health professional or a sport's official concussion protocol. If you suspect a head injury, seek professional medical evaluation regardless of how mild it seems.</p>
+  </div>
+</footer>
+
+<script>
+  // Sport tabs
+  document.querySelectorAll('.sport-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sport-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sport-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target + '-panel').classList.add('active');
+    });
+  });
+
+  // Sideline check
+  const boxes = document.querySelectorAll('#check-list input[type="checkbox"]');
+  const verdict = document.getElementById('verdict');
+  const badge = document.getElementById('verdict-badge');
+  const text = document.getElementById('verdict-text');
+
+  function evaluate(){
+    const flagged = document.querySelectorAll('#check-list input.flag:checked').length;
+    const normal = document.querySelectorAll('#check-list input:not(.flag):checked').length;
+    verdict.classList.remove('watch','stop');
+    if (flagged > 0){
+      verdict.classList.add('stop');
+      badge.textContent = 'STOP. SIT THEM OUT.';
+      text.textContent = 'Danger sign present. Call emergency services now — do not wait and do not let them return to play.';
+    } else if (normal > 0){
+      verdict.classList.add('watch');
+      badge.textContent = 'SIT THEM OUT';
+      text.textContent = 'Remove from play now and get a proper medical assessment before any return.';
+    } else {
+      badge.textContent = 'STAND BY';
+      text.textContent = 'Tick a box to run the check.';
+    }
+  }
+  boxes.forEach(b => b.addEventListener('change', evaluate));
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    boxes.forEach(b => b.checked = false);
+    evaluate();
+  });
+</script>
+
+</body>
+</html>
